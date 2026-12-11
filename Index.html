@@ -1,0 +1,116 @@
+
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Split Support Treasure Hunt</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:linear-gradient(145deg,#102f40,#286052);color:#fff;font-family:Arial,sans-serif;display:flex;align-items:center;justify-content:center;padding:20px}
+.card{width:100%;max-width:520px;background:#fff;color:#253c3c;border-radius:25px;padding:30px 24px;text-align:center;box-shadow:0 15px 50px #0005}
+.emoji{font-size:55px}
+h1{color:#176052;font-size:30px;margin:12px 0}
+h2{font-size:23px}
+p{line-height:1.6}
+.small{font-size:13px;color:#80918b}
+button{background:#e9ad45;color:#263c35;border:0;border-radius:12px;padding:15px 22px;font-size:17px;font-weight:bold;cursor:pointer;width:100%;margin-top:12px}
+input{width:100%;padding:16px;border:2px solid #d5e0dc;border-radius:12px;font-size:17px;margin:15px 0}
+.progress{height:9px;background:#e2e9e5;border-radius:20px;margin:20px 0}
+.bar{height:100%;background:#e9ad45;width:0%;border-radius:20px;transition:.3s}
+.hidden{display:none}
+.feedback{font-weight:bold;min-height:25px}
+</style>
+</head>
+<body>
+<div class="card">
+<section id="start">
+<div class="emoji">🗺️🏴‍☠️</div>
+<h1>SPLIT SUPPORT<br>TREASURE HUNT</h1>
+<p>7 pitanja. 7 prilika za blam.<br>Jedno posebno blago! 😂</p>
+<p>Dobrodošla u misiju! Tvoj zadatak je riješiti svih sedam pitanja i pronaći skriveno blago.</p>
+<p><b>Pravila:</b><br>Nema varanja, nema Googlea i nema odustajanja!</p>
+<button onclick="begin()">ZAPOČNI AVANTURU 🚀</button>
+</section>
+<section id="game" class="hidden">
+<div class="emoji">🔎</div>
+<p id="counter">PITANJE 1 / 7</p>
+<div class="progress"><div class="bar" id="bar"></div></div>
+<h2 id="question"></h2>
+<input id="answer" placeholder="Upiši svoj odgovor..." autocomplete="off">
+<button onclick="check()">PROVJERI ODGOVOR 🔐</button>
+<p class="feedback" id="feedback"></p>
+<p class="small">Samo jedan odgovor te dijeli od sljedećeg traga!</p>
+</section>
+<section id="finish" class="hidden">
+<div class="emoji">🏆🎉🎁</div>
+<h1>ČESTITAMO!</h1>
+<p>Pronašla si svoje blago!</p>
+<h2>🎁 TVOJA NAGRADA 🎁</h2>
+<div style="background:#fff3d8;padding:22px;border-radius:15px">
+<h2 style="color:#a46b13">KUPON ZA GRUPNO TUŠIRANJE NA POSLU 🚿</h2>
+<p>Da, dobro si pročitala. Ovo je trenutak koji nitko nije tražio, ali svi su ga čekali. 😂</p>
+</div>
+<p>Misija Split Support uspješno završena!</p>
+<p>Hvala na sudjelovanju, detektive! ❤️</p>
+</section>
+</div>
+<script>
+const questions=[
+{q:"Kako se zvao hotel u Kaštelima gdje smo odsjeli prvu noć?",a:"Štacija"},
+{q:"Da je Izabela pas, kako bi se zvala?",a:"Bobi"},
+{q:"Fast food u koji smo planirali ići svaki dan, a na kraju nismo?",a:"Ježurko"},
+{q:"U kojoj sobi je bermudski trokut (broj)?",a:"316"},
+{q:"Iz kojeg je grada Bernardina prijateljica koja radi u Splitu?",a:"Slavonski brod"},
+{q:"Kako se zove kafić u kojem smo bili s Anamarijom?",a:"La Linea"},
+{q:"Jedina životinja koja može letjeti unazad?",a:"Dabar"}
+];
+let current=0;
+function normalize(s){
+return s.trim().toLocaleLowerCase("hr").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/\s+/g," ");
+}
+function begin(){
+document.getElementById("start").classList.add("hidden");
+document.getElementById("game").classList.remove("hidden");
+showQuestion();
+}
+function showQuestion(){
+document.getElementById("counter").textContent="PITANJE "+(current+1)+" / 7";
+document.getElementById("bar").style.width=(current/7*100)+"%";
+document.getElementById("question").textContent=questions[current].q;
+document.getElementById("answer").value="";
+document.getElementById("feedback").textContent="";
+document.getElementById("answer").focus();
+}
+function check(){
+const input=document.getElementById("answer");
+const feedback=document.getElementById("feedback");
+if(!input.value.trim()){
+feedback.textContent="Hej, odgovor je obavezan! 😂";
+feedback.style.color="#c07816";
+return;
+}
+if(normalize(input.value)===normalize(questions[current].a)){
+current++;
+if(current===7){
+document.getElementById("game").classList.add("hidden");
+document.getElementById("finish").classList.remove("hidden");
+}else{
+feedback.style.color="#16804e";
+feedback.textContent="TOČNO! Bravo, detektive! 🎉";
+setTimeout(showQuestion,900);
+}
+}else{
+feedback.style.color="#d34d4d";
+feedback.textContent="Ups! Krivi odgovor. Pokušaj ponovno! 😜";
+input.value="";
+input.focus();
+}
+}
+document.getElementById("answer").addEventListener("keydown",e=>{
+if(e.key==="Enter")check();
+});
+</script>
+</body>
+</html>
+
